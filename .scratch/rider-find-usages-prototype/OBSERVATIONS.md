@@ -27,6 +27,14 @@
 - 新 WF30-DIAG 已逐段核对：记录 primary/dominant/file flags/index 类型，在 guard 之前记录回调入口及各拒绝原因，consumer 返回不当作 UI 成功。无完整 PSI parser、无更改词过滤/绑定约定；待真实验证后再移除临时日志。
 - 子代理对 SourcesTrigramIndex 的附加分析仅保留为后续线索；本次未逐行重新反编译复核，不用它断言实际运行索引必定通过。解析检查结果由其记录保留，本次不冒充重跑。下一步仅一次受控 prepare/run 和原生查询，保持 real.fsm 未打开，再按新日志判定。
 
+## 后续：原生 C# 查找首次得到 DSL 结果
+
+- 用户按受控重启和原生 Find Usages 操作后反馈“可以了”，确认结果出现。对应 `backend.2026-11-06_1633.4032.log` 的 16:34:20 查询：真实 primary/dominant 均为 WayfinderPrototype，real/decoy 均进入 ProcessProjectItem 并扫描；只接受 real.fsm `[82,95)`，consumer 返回 Continue，查询完成。
+- 16:34:23 记录 `navigate real.fsm [82,95)`；这证明自定义后端 Navigate 在本次被调用，不替代用户确认前端实际选区，也不证明旧结果安全。
+- 真实 trace + 用户 present 反馈经 verify_native_search.py 回放通过，精选日志为 evidence/native-search-present.txt。该首轮查询沿用“不要先打开 real.fsm”的要求，但本轮未在查询前额外 MCP 拍取打开文件列表；不冒充新增独立 UI 证据。
+- 当前可采纳：此单一版本/合成 fixture 的原生 C# 查询已能贡献 DSL 引用；UnknownLanguage 门槛修复后实际回调、accept 链均可达。不外推完整静态绑定、跨版本兼容或所有场景通过。
+- 待继续：实际精确选区、C# 使用处入口、跨类型/项目负例、未保存/半截文本、旧结果与隐式键、补全/QuickDoc/hover。临时诊断日志暂留至这些宿主证据收齐，工单不关闭。
+
 ## 初始交付的结论分级
 
 **已核实：目标安装文件中存在可由本第三方程序集直接编译引用的公开搜索/结果 API；最小前后端原型与 fixture 构建、打包成功。**

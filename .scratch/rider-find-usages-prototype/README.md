@@ -1,6 +1,6 @@
 # PROTOTYPE — Rider 原生 C# → DSL Find Usages（#30）
 
-**可丢弃技术原型，不是正式插件。文件类型注册修复后，用户实测原生 Find Usages 仍缺少 DSL 引用；现已修复另一个已复现的 SDK 语言派发门槛，重新打包并等待关闭 sandbox 后 prepare/run 验证。尚无任何 Find Usages / 辅助功能 AC 被判为通过。**
+**可丢弃技术原型，不是正式插件。文件类型及语言派发修复后，用户已确认原生 Find Usages 出现 DSL 引用，真实日志也记录了 real.fsm 的 accept 与 navigate。精确 UI 选区、其他入口、未保存文本和辅助功能仍待验证，工单尚未完成。**
 
 - 分支：`prototype/rider-find-usages-30`（本地，不 push）。资产全部在本目录。
 - 唯一目标：Rider **2026.2.3.1 / RD-262.10968.170**；不能外推兼容版本。
