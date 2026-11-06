@@ -35,6 +35,15 @@
 - 当前可采纳：此单一版本/合成 fixture 的原生 C# 查询已能贡献 DSL 引用；UnknownLanguage 门槛修复后实际回调、accept 链均可达。不外推完整静态绑定、跨版本兼容或所有场景通过。
 - 待继续：实际精确选区、C# 使用处入口、跨类型/项目负例、未保存/半截文本、旧结果与隐式键、补全/QuickDoc/hover。临时诊断日志暂留至这些宿主证据收齐，工单不关闭。
 
+## 后续：文档目标选择候选修复经主代理复核
+
+- 用户确认补全正常、QuickDoc/纯鼠标 hover 均没有说明，原失败 verdict 保持。已采纳隔离提交 `590960e` 的限定前端修复：从 PsiDocumentationTargetProvider 转为 file+offset DocumentationTargetProvider，内容仍为明确的 fixture 映射，不是 C# 语义分析。
+- 主代理直接回读前端源码/XML、doc_probe.py、DocRouteProbe.java、build_frontend.py 以及安装版 TargetsKt 字节码。dispatcher 先收集 file+offset providers；为空才通过 target finder 选 PSI，目标为空时不会进入 PSI 文档转换。
+- 主代理复跑同一平台 seam：旧源码 targets=0、PSI provider callbacks=0，绕过选择直接转换却有文档；新源码 targets=1、非空文档及完整头/半截body/半截head/注释/字符串/缺配置等 11 场景通过。日志 logs/doc-probe-main-red.log / main-green.log。不是仅测自写 html()。
+- 探针确实调用安装平台 dispatcher、原型 parser 和真实 PSI；Core 容器的 provider 集合受控，EditorContextManager 有窄替身，不包含 Rider backend 优先策略、真实鼠标或弹窗。因此采纳为已复现的入口门槛和候选修复，不升级为实际 QuickDoc/hover 已通过。子代理关于更上层 Rider/hover 委托的静态附加线索未逐项重新核验，不用于宣称 GUI 可达。
+- 主代理重新执行 frontend-only 打包成功并核对运行中 sandbox 与新包的后端 DLL hash 一致；后端实现未改变。新包尚未 prepare/run，未覆盖正在运行的插件。
+- WF30-DOC-DIAG 入口、guard、target-found、compute 返回埋点已回读核验；采证后再清理。下一步一次受控更新，然后分别执行 QuickDoc 和关闭弹窗后的纯鼠标 hover。两者分别判定，日志不替代用户看到内容。
+
 ## 初始交付的结论分级
 
 **已核实：目标安装文件中存在可由本第三方程序集直接编译引用的公开搜索/结果 API；最小前后端原型与 fixture 构建、打包成功。**

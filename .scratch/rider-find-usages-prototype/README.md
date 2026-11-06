@@ -14,7 +14,7 @@
 - fixture 中 `Query` ≠ `BusinessQuery` ≠ `Prototype.Nodes.BusinessQueryNode`。C# 类型是**无业务逻辑的合成类型**，特意不引用生产运行时；不声称验证了 IFSMNode 契约或真实工厂注册。静态映射只是宿主桥接试验配置，不是 #26 完整绑定实现。
 - 只认 `def N(T) {`、`def N as T state {` 的可靠头部；`T` 省略时落到 `N` 并尝试显示“隐式类型键”。未完成头部不算确定引用；完整头部后半截 body 仍保留。跳过注释和字符串；保留原始 UTF-16 范围。
 - `.fsm` 后端不建立完整 PSI 树；借用 C# **lexer** 做词过滤，不调用 C# parser 解析 DSL。searcher 每次读 `IPsiSourceFile.Document`；不从磁盘重读 `.fsm`，没有自建持久索引。
-- 前端：原生 `.fsm` PSI、`CompletionContributor`、现代 `PsiDocumentationTargetProvider` / `DocumentationTarget`。补全、Quick Documentation、hover 分别验收。**这些走 JVM 前端，不是 ReSharper 补全/QuickDoc provider**；文档只展示明确标注的 fixture 配置，不声称已查询 C# 元数据。
+- 前端：原生 `.fsm` PSI、`CompletionContributor`、现代 file+offset `DocumentationTargetProvider` / `DocumentationTarget`（原 PSI 转换入口已由目标选择探针证明不足；新入口仍待真实 GUI 验证）。补全、Quick Documentation、hover 分别验收。**这些走 JVM 前端，不是 ReSharper 补全/QuickDoc provider**；文档只展示明确标注的 fixture 配置，不声称已查询 C# 元数据。
 - 不实现 DSL→C# `IReference` / Ctrl+B、全 DSL、Module 展开、多宿主配置、外部 DLL/PDB、生产语义校验、性能优化、自定义 RD model 或最终架构。这些不是本原型的成功宣称。
 
 ## 构建（Git Bash；不需 Gradle / 全局 Java 配置）
