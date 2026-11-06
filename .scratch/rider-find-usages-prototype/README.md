@@ -1,10 +1,11 @@
 # PROTOTYPE — Rider 原生 C# → DSL Find Usages（#30）
 
-**可丢弃技术原型，不是正式插件。文件类型及语言派发修复后，用户已确认原生 Find Usages 出现 DSL 引用，真实日志也记录了 real.fsm 的 accept 与 navigate。精确 UI 选区、其他入口、未保存文本和辅助功能仍待验证，工单尚未完成。**
+**已按用户要求结束本轮技术验证并冻结；不是正式插件或全功能验收通过。原生引用、精确定位、未保存恢复、部分半截语法、补全及鼠标悬停已有实测；Quick Documentation 本轮跳过，其余未测/已知缺口不冒充通过。权威结论见[验证 Rider 原生 C# 查找引用与 DSL 工厂类型键的接入](https://github.com/Naoki326/AnotherFSM/issues/30)。不再要求用户逐项手测。**
 
 - 分支：`prototype/rider-find-usages-30`（本地，不 push）。资产全部在本目录。
 - 唯一目标：Rider **2026.2.3.1 / RD-262.10968.170**；不能外推兼容版本。
-- 结论与证据：[OBSERVATIONS.md](OBSERVATIONS.md)。用户填写下方表格，不以静态检查替代。
+- 过程证据：[OBSERVATIONS.md](OBSERVATIONS.md) 与 `evidence/`。下方为历史试验清单，不是新的用户待办。
+- 原型源码与诊断标签按实际受测版本保留，不再为清理日志改变插件或追加重测；诊断代码不是生产交付。
 
 ## 最小实现与刻意限制
 
@@ -14,7 +15,7 @@
 - fixture 中 `Query` ≠ `BusinessQuery` ≠ `Prototype.Nodes.BusinessQueryNode`。C# 类型是**无业务逻辑的合成类型**，特意不引用生产运行时；不声称验证了 IFSMNode 契约或真实工厂注册。静态映射只是宿主桥接试验配置，不是 #26 完整绑定实现。
 - 只认 `def N(T) {`、`def N as T state {` 的可靠头部；`T` 省略时落到 `N` 并尝试显示“隐式类型键”。未完成头部不算确定引用；完整头部后半截 body 仍保留。跳过注释和字符串；保留原始 UTF-16 范围。
 - `.fsm` 后端不建立完整 PSI 树；借用 C# **lexer** 做词过滤，不调用 C# parser 解析 DSL。searcher 每次读 `IPsiSourceFile.Document`；不从磁盘重读 `.fsm`，没有自建持久索引。
-- 前端：原生 `.fsm` PSI、`CompletionContributor`、现代 file+offset `DocumentationTargetProvider` / `DocumentationTarget`（原 PSI 转换入口已由目标选择探针证明不足；新入口仍待真实 GUI 验证）。补全、Quick Documentation、hover 分别验收。**这些走 JVM 前端，不是 ReSharper 补全/QuickDoc provider**；文档只展示明确标注的 fixture 配置，不声称已查询 C# 元数据。
+- 前端：原生 `.fsm` PSI、`CompletionContributor`、现代 file+offset `DocumentationTargetProvider` / `DocumentationTarget`（原 PSI 转换入口已由目标选择探针证明不足；新入口鼠标悬停已获用户确认，独立 QuickDoc 动作未完成验证）。补全、Quick Documentation、hover 分别验收。**这些走 JVM 前端，不是 ReSharper 补全/QuickDoc provider**；文档只展示明确标注的 fixture 配置，不声称已查询 C# 元数据。
 - 不实现 DSL→C# `IReference` / Ctrl+B、全 DSL、Module 展开、多宿主配置、外部 DLL/PDB、生产语义校验、性能优化、自定义 RD model 或最终架构。这些不是本原型的成功宣称。
 
 ## 构建（Git Bash；不需 Gradle / 全局 Java 配置）
@@ -59,9 +60,9 @@ dotnet run --project .scratch/rider-find-usages-prototype/tools/Checks -- .scrat
 
 如无 DSL 结果，记录日志并停止判定通过：特别检查 module 是否收到了配置 `.map` / 两个 `.fsm`、词过滤是否进入 `ProcessProjectItem`、custom FindResult 是否转成 occurrence。不要通过改后缀、把文本结果加入结果窗来“补齐”验收。
 
-## 用户验证表（全部尚未验证）
+## 原试验清单（历史计划，已停止逐项手测）
 
-每行记录实际动作、结果、时间戳、截图/日志位置。正常 C# 用法可同时存在；“1 个”指 **DSL 确定引用**，不是整个列表总数。
+下表“待用户”是原计划占位，不代表当前仍要求测试，也不代表所有项目仍未验证。实际用户反馈及证据分级以工单 resolution 为准；本轮不据探针或日志单独判定 GUI 通过。正常 C# 用法可同时存在；“1 个”指 **DSL 确定引用**，不是整个列表总数。
 
 | 编号 | 操作与期望 | 实测结果 / 证据 |
 |---|---|---|
@@ -86,7 +87,7 @@ dotnet run --project .scratch/rider-find-usages-prototype/tools/Checks -- .scrat
 
 - 尚无“文本改动→已经打开的原生结果列表主动刷新过期标记”的通知实现。当前只在 occurrence 被展示/导航时检查 snapshot，返回 `STALE` 标题或拒绝导航；这不足以静态证明 #27 的主动过期提示。
 - Rider 可能将 `RangeOccurrence` 转成前端文件范围导航，绕过自定义 `Navigate` / 标题 / `IOccurrence.IsValid`。若实测如此，**B2 失败**，不得仅凭后端拒绝代码宣布安全；本原型不扩张成完整 RD 结果生命周期实现。
-- `.map` 和未打开脚本能否进入 PSI module、独立 KnownLanguage 在真实容器是否注册、searcher 是否实际调度、未保存文本是否同步、精确 selection/隐式说明是否显示，均需真宿主验证。
+- 当前 fixture 的 `.map` / 脚本进入 module、KnownLanguage 实际派发、明确类型键精确定位、未保存恢复引用已有对应观察；隐式键说明、其他文件/类型/配置及完整未保存生命周期不能据此外推。
 - 前端文档没有查询后端 C# 符号；不能据此宣布 ReSharper QuickDoc/hover provider 或双端一致性已成立。
 
 ## 卸载与回收
