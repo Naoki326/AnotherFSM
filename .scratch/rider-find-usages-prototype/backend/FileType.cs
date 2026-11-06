@@ -1,0 +1,40 @@
+using JetBrains.ProjectModel;
+using JetBrains.ReSharper.Psi;
+using JetBrains.ReSharper.Psi.Parsing;
+using JetBrains.ReSharper.Psi.CSharp;
+using JetBrains.Text;
+using JetBrains.UI.Icons;
+
+namespace WayfinderPrototype;
+
+[ProjectFileTypeDefinition(Name)]
+public sealed class FsmFileType : KnownProjectFileType
+{
+    public new const string Name = "WayfinderPrototype";
+    public new static readonly FsmFileType Instance;
+    private FsmFileType() : base(Name, "FSM PROTOTYPE", new[] { ".fsm" }) { }
+}
+
+[ProjectFileType(typeof(FsmFileType))]
+public sealed class FsmFileService : ProjectFileLanguageService
+{
+    private readonly ILanguageManager languages;
+    public FsmFileService(FsmFileType type, ILanguageManager languages) : base(type) => this.languages = languages;
+    protected override PsiLanguageType PsiLanguageType => UnknownLanguage.Instance;
+    public override IconId Icon => null;
+    // Reuse only the host identifier/comment lexer for word prefiltering, never its C# parser/semantics.
+    public override ILexerFactory GetMixedLexerFactory(ISolution solution, IBuffer buffer, IPsiSourceFile sourceFile) =>
+        languages.GetService<LanguageService>(CSharpLanguage.Instance).GetPrimaryLexerFactory();
+    public override IPsiSourceFileProperties GetPsiProperties(IProjectFile file, IPsiSourceFile source, IsCompileService compile) => new Properties();
+    private sealed class Properties : IPsiSourceFileProperties
+    {
+        public bool ShouldBuildPsi => false;
+        public bool IsGeneratedFile => false;
+        public bool IsICacheParticipant => true;
+        public bool ProvidesCodeModel => false;
+        public bool IsNonUserFile => false;
+        public IEnumerable<string> GetPreImportedNamespaces() => Array.Empty<string>();
+        public string GetDefaultNamespace() => "";
+        public ICollection<PreProcessingDirective> GetDefines() => Array.Empty<PreProcessingDirective>();
+    }
+}

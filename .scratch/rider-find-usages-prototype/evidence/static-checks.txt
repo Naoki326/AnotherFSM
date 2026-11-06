@@ -1,0 +1,13 @@
+STATIC ONLY real fixture: hits=1 [82,95) implicit=False
+STATIC ONLY decoy comments/node/event/string names: hits=0
+STATIC ONLY changed buffer key: hits=0
+STATIC ONLY partial key: hits=0
+STATIC ONLY missing close paren: hits=0
+STATIC ONLY missing body opener: hits=0
+STATIC ONLY reliable header with half body: hits=1 [10,23) implicit=False
+STATIC ONLY implicit paren: hits=1 [4,17) implicit=True
+STATIC ONLY implicit as state: hits=1 [4,17) implicit=True
+STATIC ONLY explicit as state: hits=1 [13,26) implicit=False
+STATIC ONLY non-BMP prefix preserves UTF16 offsets: hits=1 [17,30) implicit=False
+STATIC ONLY unclosed block comment: hits=0
+No C# symbol binding, cache, IDE loading, Find Usages, navigation or UI behavior was tested.

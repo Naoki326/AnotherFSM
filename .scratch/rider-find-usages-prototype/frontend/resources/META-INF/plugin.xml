@@ -1,0 +1,16 @@
+<idea-plugin require-restart="true">
+  <id>anotherfsm.wayfinder.prototype30</id>
+  <name>AnotherFSM Find Usages PROTOTYPE</name>
+  <version>0.0.1-prototype</version>
+  <vendor>Local throwaway experiment</vendor>
+  <description>PROTOTYPE #30. Isolated sandbox only. Not production DSL support.</description>
+  <idea-version since-build="262.10968.170" until-build="262.10968.170"/>
+  <depends>com.intellij.modules.rider</depends>
+  <depends>com.intellij.modules.lang</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <fileType name="WayfinderPrototype" language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Type" fieldName="INSTANCE" extensions="fsm"/>
+    <lang.parserDefinition language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Parser"/>
+    <completion.contributor language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Complete"/>
+    <platform.backend.documentation.psiTargetProvider implementation="prototype.Wayfinder$Docs"/>
+  </extensions>
+</idea-plugin>

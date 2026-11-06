@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="BusinessQueryNode.cs" />
+    <None Update="real.fsm;decoy.fsm;wayfinder.prototype.map" />
+  </ItemGroup>
+</Project>

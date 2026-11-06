@@ -1,0 +1,7 @@
+// PROTOTYPE: these same-name strings are NOT references to the configured C# type.
+// def Query(BusinessQuery) {}
+def BusinessQuery(OtherKey) { Color:"BusinessQuery"; }
+def BusinessQueryNode(OtherKey) {}
+def Query(OtherKey) {}
+def BusinessQuery event;
+BusinessQuery -> Query to BusinessQueryNode;

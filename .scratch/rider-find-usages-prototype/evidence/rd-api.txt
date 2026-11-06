@@ -1,0 +1,41 @@
+ASSEMBLY JetBrains.RdFramework.dll fileVersion=777.0.0 productVersion=1.0.0+a35c1e8642656560c9f7358638feae9343d58c61
+TYPE JetBrains.Rd.Impl.Protocol public=True base=System.Object
+  ATTRIBUTE [System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  ATTRIBUTE [System.Runtime.CompilerServices.NullableAttribute((Byte)0)]
+  INTERFACE JetBrains.Rd.IProtocol
+  INTERFACE JetBrains.Rd.Base.IRdDynamic
+  public final virtual JetBrains.Lifetimes.Lifetime get_Lifetime()
+  public JetBrains.Rd.Impl.RdEntitiesRegistrar get_RdEntitiesRegistrar()
+  public final virtual Boolean TryGetSerializationContext(JetBrains.Rd.SerializationCtx ByRef)
+  public final virtual System.String get_Name()
+  public final virtual JetBrains.Rd.IWire get_Wire()
+  public final virtual JetBrains.Rd.ISerializers get_Serializers()
+  public final virtual JetBrains.Rd.IIdentities get_Identities()
+  public final virtual JetBrains.Collections.Viewable.IScheduler get_Scheduler()
+  public final virtual JetBrains.Rd.SerializationCtx get_SerializationContext()
+  public final virtual JetBrains.Collections.Viewable.ViewableSet`1[JetBrains.Rd.Base.RdExtBase] get_OutOfSyncModels()
+  public final virtual JetBrains.Rd.Impl.ProtocolContexts get_Contexts()
+  public final virtual JetBrains.Collections.Viewable.ISignal`1[JetBrains.Rd.ExtCreationInfoEx] get_ExtCreated()
+  public final virtual JetBrains.Diagnostics.RName get_Location()
+  public virtual T GetExtension[T]()
+  public virtual T GetOrCreateExtension[T](System.Func`1[T])
+  Void .ctor(System.String, JetBrains.Rd.ISerializers, JetBrains.Rd.IIdentities, JetBrains.Collections.Viewable.IScheduler, JetBrains.Rd.IWire, JetBrains.Lifetimes.Lifetime, JetBrains.Rd.RdContextBase[])
+  JetBrains.Lifetimes.Lifetime Lifetime
+  JetBrains.Rd.Impl.RdEntitiesRegistrar RdEntitiesRegistrar
+  System.String Name
+  JetBrains.Rd.IWire Wire
+  JetBrains.Rd.ISerializers Serializers
+  JetBrains.Rd.IIdentities Identities
+  JetBrains.Collections.Viewable.IScheduler Scheduler
+  JetBrains.Rd.SerializationCtx SerializationContext
+  JetBrains.Collections.Viewable.ViewableSet`1[JetBrains.Rd.Base.RdExtBase] OutOfSyncModels
+  JetBrains.Rd.Impl.ProtocolContexts Contexts
+  JetBrains.Collections.Viewable.ISignal`1[JetBrains.Rd.ExtCreationInfoEx] ExtCreated
+  JetBrains.Rd.Impl.RdSignal`1[JetBrains.Rd.ExtCreationInfo] ExtConfirmation
+  System.Threading.ThreadLocal`1[System.Boolean] ExtIsLocal
+  JetBrains.Diagnostics.RName Location
+  Boolean ThrowErrorOnOutOfSyncModels
+  JetBrains.Diagnostics.ILog Logger
+  JetBrains.Diagnostics.ILog InitLogger
+  System.Nullable`1[JetBrains.Diagnostics.LogWithLevel] InitTrace
+  JetBrains.Rd.Impl.Protocol+<>c

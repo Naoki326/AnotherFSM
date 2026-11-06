@@ -1,0 +1,2 @@
+// PROTOTYPE: keep this file UNOPENED for the first C# Find Usages run.
+def Query(BusinessQuery) {1->Next;}

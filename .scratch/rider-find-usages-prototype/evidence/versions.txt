@@ -1,0 +1,46 @@
+Installed frontend: {'name': 'JetBrains Rider', 'version': '2026.2.3.1', 'buildNumber': '262.10968.170', 'productCode': 'RD'}
+Installed root: C:\Users\Naoki\AppData\Local\Programs\Rider
+COMMAND: ['dotnet', '--version']
+10.0.300
+COMMAND: ['dotnet', '--list-sdks']
+2.1.518 [C:\Program Files\dotnet\sdk]
+8.0.300 [C:\Program Files\dotnet\sdk]
+10.0.109 [C:\Program Files\dotnet\sdk]
+10.0.202 [C:\Program Files\dotnet\sdk]
+10.0.300 [C:\Program Files\dotnet\sdk]
+COMMAND: ['C:\\Users\\Naoki\\AppData\\Local\\Programs\\Rider\\jbr\\bin\\java.exe', '-version']
+openjdk version "25.0.4" 2026-07-21
+OpenJDK Runtime Environment JBR-25.0.4+1-508.27-nomod (build 25.0.4+1-b508.27)
+OpenJDK 64-Bit Server VM JBR-25.0.4+1-508.27-nomod (build 25.0.4+1-b508.27, mixed mode, sharing)
+COMMAND: ['C:\\Users\\Naoki\\AppData\\Local\\Programs\\Rider\\jbr\\bin\\javac.exe', '-version']
+javac 25.0.4
+RD version source: license/third-party-libraries.json
+{'name': 'rd Swing integration', 'url': 'https://github.com/JetBrains/rd/tree/master/rd-kt/rd-swing', 'version': '2026.2.5', 'license': 'Apache 2.0', 'licenseUrl': 'https://github.com/JetBrains/rd/blob/master/LICENSE'}
+{'name': 'rd core', 'url': 'https://github.com/JetBrains/rd/tree/master/rd-kt/rd-core', 'version': '2026.2.5', 'license': 'Apache 2.0', 'licenseUrl': 'https://github.com/JetBrains/rd/blob/master/LICENSE'}
+{'name': 'rd framework', 'url': 'https://github.com/JetBrains/rd/tree/master/rd-kt/rd-framework', 'version': '2026.2.5', 'license': 'Apache 2.0', 'licenseUrl': 'https://github.com/JetBrains/rd/blob/master/LICENSE'}
+{'name': 'rd generator', 'url': 'https://github.com/JetBrains/rd/tree/master/rd-kt/rd-gen', 'version': '2026.2.5', 'license': 'Apache 2.0', 'licenseUrl': 'https://github.com/JetBrains/rd/blob/master/LICENSE'}
+{'name': 'rd text buffers', 'url': 'https://github.com/JetBrains/rd/tree/master/rd-kt/rd-text', 'version': '2026.2.5', 'license': 'Apache 2.0', 'licenseUrl': 'https://github.com/JetBrains/rd/blob/master/LICENSE'}
+Backend runtime config: {
+  "runtimeOptions": {
+    "tfm": "net8.0",
+    "rollForward": "LatestMajor",
+    "framework": {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "8.0.0.0"
+    },
+    "configProperties": {
+      "Microsoft.NETCore.DotNetHostPolicy.SetAppPaths": true,
+      "DEFAULT_STACK_SIZE": 200000,
+      "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": true
+    }
+  }
+}
+Metadata probe reported backend PSI/Feature.Services file/product version=777.0.0.0; not a marketing SDK version.
+RD .NET metadata probe: JetBrains.RdFramework.dll fileVersion=777.0.0 productVersion=1.0.0+a35c1e8642656560c9f7358638feae9343d58c61
+SDK used: installed public assemblies/JARs below; NOT the NuGet SDK package. SDK package 2026.2.3.1 nuspec inspected only.
+product-info.json sha256=af9af9f81cb0a858e0be6052975e07da7b9624d6e61d550cd0299ad732468249
+lib/ReSharperHost/JetBrains.ReSharper.Psi.dll sha256=ba6253b3b5bcf8ced06192aaf88bc09eb4543ddef5d7c3a2d63471fd0c4fd69c
+lib/ReSharperHost/JetBrains.ReSharper.Feature.Services.dll sha256=651853da41e00a76a44fc68839f31051518f5798ea2ee4f2fb0ad496495bd39c
+lib/ReSharperHost/JetBrains.RdFramework.dll sha256=e2966e28680b38c187c1e0ef3d4bf92970c3dda879e11f356374cdd5285e9b53
+lib/intellij.libraries.rd.framework.jar sha256=c586323b2690e0ec14f193004260603e7468077fe5a897c9e1d8b1c4b535c20c
+lib/intellij.platform.lang.impl.jar sha256=be483932764306cae82fd64e6a0934399e8eeca4e550cf00cdc532f4072c3162

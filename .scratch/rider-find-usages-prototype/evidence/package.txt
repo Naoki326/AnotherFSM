@@ -1,0 +1,5 @@
+wayfinder-prototype-0.0.1.zip
+sha256=747dcd40b9d2e7b8a3e8faa6e80d2d996598f793df29325b5c62f9bbe7f82113
+wayfinder-prototype/dotnet/ReSharperPlugin.WayfinderPrototype.dll
+wayfinder-prototype/dotnet/ReSharperPlugin.WayfinderPrototype.pdb
+wayfinder-prototype/lib/wayfinder-prototype.jar

@@ -1,0 +1,10 @@
+COMMAND dotnet build C:\Work\AnotherFSM-worktrees\pi-web-agent-e38d2b69-c2b4-4c3b-bac2-f7cf8387726a\.scratch\rider-find-usages-prototype\backend -c Release -p:RiderHome=C:\Users\Naoki\AppData\Local\Programs\Rider
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  ReSharperPlugin.WayfinderPrototype -> C:\Work\AnotherFSM-worktrees\pi-web-agent-e38d2b69-c2b4-4c3b-bac2-f7cf8387726a\.scratch\rider-find-usages-prototype\backend\bin\Release\net8.0\ReSharperPlugin.WayfinderPrototype.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.39

@@ -1,0 +1,11 @@
+COMMAND dotnet build C:\Work\AnotherFSM-worktrees\pi-web-agent-e38d2b69-c2b4-4c3b-bac2-f7cf8387726a\.scratch\rider-find-usages-prototype\fixture\WayfinderPrototype.sln -c Release
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  OtherIdentity -> C:\Work\AnotherFSM-worktrees\pi-web-agent-e38d2b69-c2b4-4c3b-bac2-f7cf8387726a\.scratch\rider-find-usages-prototype\fixture\other\bin\Release\net8.0\OtherIdentity.dll
+  WayfinderPrototype -> C:\Work\AnotherFSM-worktrees\pi-web-agent-e38d2b69-c2b4-4c3b-bac2-f7cf8387726a\.scratch\rider-find-usages-prototype\fixture\bin\Release\net8.0\WayfinderPrototype.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:02.20

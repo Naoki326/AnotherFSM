@@ -1,0 +1,140 @@
+ASSEMBLY JetBrains.ReSharper.Feature.Services.dll fileVersion=777.0.0.0 productVersion=777.0.0.0
+TYPE JetBrains.ReSharper.Feature.Services.Occurrences.IOccurrenceProvider public=True base=
+  ATTRIBUTE [JetBrains.Application.Parts.DerivedComponentsInstantiationRequirementAttribute((JetBrains.Application.Parts.InstantiationRequirement)1)]
+  public abstract virtual JetBrains.ReSharper.Feature.Services.Occurrences.IOccurrence MakeOccurrence(JetBrains.ReSharper.Psi.Search.FindResult)
+TYPE JetBrains.ReSharper.Feature.Services.Occurrences.RangeOccurrence public=True base=System.Object
+  INTERFACE JetBrains.ReSharper.Feature.Services.Occurrences.IHaveDocumentRangeOccurrence
+  INTERFACE JetBrains.ReSharper.Feature.Services.Occurrences.IOccurrence
+  INTERFACE JetBrains.ReSharper.Feature.Services.Occurrences.INavigatable
+  public final virtual Boolean get_IsValid()
+  public virtual Boolean Navigate(JetBrains.ProjectModel.ISolution, JetBrains.Application.UI.PopupLayout.PopupWindowContextSource, Boolean, JetBrains.IDE.TabOptions)
+  public final virtual JetBrains.ProjectModel.ISolution GetSolution()
+  public JetBrains.Util.TextRange GetTextRange()
+  public JetBrains.DocumentModel.DocumentRange GetDocumentRange()
+  public virtual JetBrains.ReSharper.Psi.IDeclaredElementEnvoy GetNamespace()
+  public virtual JetBrains.ReSharper.Psi.IDeclaredElementEnvoy GetTypeElement()
+  public virtual JetBrains.ReSharper.Psi.IDeclaredElementEnvoy GetTypeMember()
+  public virtual System.String GetDisplayNameText()
+  public final virtual JetBrains.Util.TextRange get_OccurrenceRange()
+  public final virtual System.String get_Line()
+  public final virtual JetBrains.DocumentModel.DocumentCoords get_DocumentCoords()
+  public virtual System.String DumpToString()
+  public final virtual JetBrains.ReSharper.Feature.Services.Occurrences.OccurrencePresentationOptions get_PresentationOptions()
+  public final virtual Void set_PresentationOptions(JetBrains.ReSharper.Feature.Services.Occurrences.OccurrencePresentationOptions)
+  public JetBrains.ProjectModel.IProjectFile GetProjectFile()
+  public final virtual JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceType get_OccurrenceType()
+  public JetBrains.ProjectModel.ProjectModelElementEnvoy GetProjectModelElementEnvoy()
+  protected virtual Boolean get_CheckForLineOffsets()
+  public JetBrains.DocumentModel.IRangeMarker get_Marker()
+  public JetBrains.ReSharper.Psi.IPsiSourceFile get_SourceFile()
+  protected virtual System.Object get_MergeKey()
+  public JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceInformation.OccurrenceMergeContext get_MergeContext()
+  public Void BindMergeContext(JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceInformation.OccurrenceMergeContext)
+  public JetBrains.ReSharper.Psi.IPsiSourceFile get_CachedSourceFile()
+  public JetBrains.ReSharper.Psi.Resolve.IReference[] GetReferences()
+  Void .ctor(JetBrains.ReSharper.Psi.IPsiSourceFile, JetBrains.DocumentModel.DocumentRange, JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceType, JetBrains.ReSharper.Feature.Services.Occurrences.OccurrencePresentationOptions, Boolean)
+  Void .ctor(JetBrains.ReSharper.Psi.Resolve.IReference, JetBrains.ReSharper.Psi.IDeclaredElement, JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceType, Boolean)
+  Void .ctor(JetBrains.ReSharper.Psi.Tree.ITreeNode, JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceType, Boolean)
+  Void .ctor(JetBrains.ReSharper.Psi.IPsiSourceFile, JetBrains.DocumentModel.DocumentRange, JetBrains.ReSharper.Feature.Services.Occurrences.OccurrencePresentationOptions, Boolean)
+  Void .ctor(JetBrains.ReSharper.Psi.IPsiSourceFile, JetBrains.DocumentModel.DocumentRange, Boolean)
+  Boolean IsValid
+  JetBrains.Util.TextRange OccurrenceRange
+  System.String Line
+  JetBrains.DocumentModel.DocumentCoords DocumentCoords
+  JetBrains.ReSharper.Feature.Services.Occurrences.OccurrencePresentationOptions PresentationOptions
+  JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceType OccurrenceType
+  Boolean CheckForLineOffsets
+  JetBrains.DocumentModel.IRangeMarker Marker
+  JetBrains.ReSharper.Psi.IPsiSourceFile SourceFile
+  System.Object MergeKey
+  JetBrains.ReSharper.Feature.Services.Occurrences.OccurrenceInformation.OccurrenceMergeContext MergeContext
+  JetBrains.ReSharper.Psi.IPsiSourceFile CachedSourceFile
+  Boolean ShouldBindContainingElementEnvoys
+  JetBrains.ReSharper.Psi.PsiLanguageType Language
+  JetBrains.ReSharper.Feature.Services.Occurrences.RangeOccurrence+TextualMergeLine
+  JetBrains.ReSharper.Feature.Services.Occurrences.RangeOccurrence+<>c
+ASSEMBLY JetBrains.ReSharper.Psi.dll fileVersion=777.0.0.0 productVersion=777.0.0.0
+TYPE JetBrains.ReSharper.Psi.IPsiSourceFileProperties public=True base=
+  public abstract virtual Boolean get_ShouldBuildPsi()
+  public abstract virtual Boolean get_IsGeneratedFile()
+  public abstract virtual Boolean get_IsICacheParticipant()
+  public abstract virtual Boolean get_ProvidesCodeModel()
+  public abstract virtual Boolean get_IsNonUserFile()
+  public abstract virtual System.Collections.Generic.IEnumerable`1[System.String] GetPreImportedNamespaces()
+  public abstract virtual System.String GetDefaultNamespace()
+  public abstract virtual System.Collections.Generic.ICollection`1[JetBrains.ReSharper.Psi.PreProcessingDirective] GetDefines()
+  Boolean ShouldBuildPsi
+  Boolean IsGeneratedFile
+  Boolean IsICacheParticipant
+  Boolean ProvidesCodeModel
+  Boolean IsNonUserFile
+TYPE JetBrains.ReSharper.Psi.ProjectFileLanguageService public=True base=System.Object
+  INTERFACE JetBrains.ReSharper.Psi.IProjectFileLanguageService
+  protected abstract virtual JetBrains.ReSharper.Psi.PsiLanguageType get_PsiLanguageType()
+  public abstract virtual JetBrains.UI.Icons.IconId get_Icon()
+  public final virtual JetBrains.ProjectModel.ProjectFileType get_LanguageType()
+  public virtual JetBrains.ReSharper.Psi.PsiLanguageType GetPsiLanguageType(JetBrains.ProjectModel.IProjectFile)
+  public virtual JetBrains.ReSharper.Psi.PsiLanguageType GetPsiLanguageType(JetBrains.ReSharper.Psi.IPsiSourceFile)
+  public virtual JetBrains.ReSharper.Psi.IPsiSourceFileProperties GetPsiProperties(JetBrains.ProjectModel.IProjectFile, JetBrains.ReSharper.Psi.IPsiSourceFile, JetBrains.ReSharper.Psi.IsCompileService)
+  public virtual JetBrains.ReSharper.Psi.PsiLanguageType GetPsiLanguageType(JetBrains.ProjectModel.ProjectFileType)
+  public abstract virtual JetBrains.ReSharper.Psi.Parsing.ILexerFactory GetMixedLexerFactory(JetBrains.ProjectModel.ISolution, JetBrains.Text.IBuffer, JetBrains.ReSharper.Psi.IPsiSourceFile)
+  public virtual JetBrains.ReSharper.Psi.PreProcessingDirective[] GetPreprocessorDefines(JetBrains.ProjectModel.IProject, JetBrains.Util.Dotnet.TargetFrameworkIds.TargetFrameworkId)
+  Void .ctor(JetBrains.ProjectModel.ProjectFileType)
+  JetBrains.ReSharper.Psi.PsiLanguageType PsiLanguageType
+  JetBrains.UI.Icons.IconId Icon
+  JetBrains.ProjectModel.ProjectFileType LanguageType
+TYPE JetBrains.ReSharper.Psi.Search.FindExecution public=True base=System.Enum
+  INTERFACE System.IComparable
+  INTERFACE System.ISpanFormattable
+  INTERFACE System.IFormattable
+  INTERFACE System.IConvertible
+  Int32 value__
+  JetBrains.ReSharper.Psi.Search.FindExecution Continue
+  JetBrains.ReSharper.Psi.Search.FindExecution Stop
+TYPE JetBrains.ReSharper.Psi.Search.IFindResultWithTarget public=True base=
+  public abstract virtual JetBrains.ReSharper.Psi.IDeclaredElement get_Target()
+  JetBrains.ReSharper.Psi.IDeclaredElement Target
+TYPE JetBrains.ReSharper.Psi.Search.SearchDomainFactory public=True base=System.Object
+  ATTRIBUTE [JetBrains.Application.Parts.DerivedComponentsInstantiationRequirementAttribute((JetBrains.Application.Parts.InstantiationRequirement)1)]
+  public JetBrains.ReSharper.Psi.Search.SearchDomainFactory get_Instance()
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.ProjectModel.IProjectModelElement)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.ReSharper.Psi.IPsiSourceFile)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.IPsiSourceFile])
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.Util.DataStructures.HybridCollection`1[JetBrains.ReSharper.Psi.IPsiSourceFile])
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.ReSharper.Psi.Modules.IPsiModule)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.Modules.IPsiModule])
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateLibrariesDomain(JetBrains.ProjectModel.ISolution)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.ProjectModel.ISolution, Boolean)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(JetBrains.ReSharper.Psi.Tree.ITreeNode)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateSearchDomain(System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.Tree.ITreeNode])
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreatePublicAccessibilityDomain(JetBrains.ReSharper.Psi.Modules.IPsiModule)
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreatePublicAccessibilityDomain(System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.Modules.IPsiModule])
+  public abstract virtual JetBrains.ReSharper.Psi.Search.ISearchDomain CreateInternalAccessibilityDomain(JetBrains.ReSharper.Psi.Modules.IPsiModule)
+  Void .ctor()
+  JetBrains.ReSharper.Psi.Search.SearchDomainFactory Instance
+TYPE JetBrains.ReSharper.Psi.ExtensionsAPI.DomainSpecificSearcherFactoryBase public=True base=System.Object
+  INTERFACE JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcherFactory
+  public abstract virtual Boolean IsCompatibleWithLanguage(JetBrains.ReSharper.Psi.PsiLanguageType)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateConstructorSpecialReferenceSearcher(System.Collections.Generic.ICollection`1[JetBrains.ReSharper.Psi.IConstructor])
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateMethodsReferencedByDelegateSearcher(JetBrains.ReSharper.Psi.IDelegate)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateReferenceSearcher(JetBrains.ReSharper.Psi.ExtensionsAPI.IDeclaredElementsSet, JetBrains.ReSharper.Psi.ExtensionsAPI.ReferenceSearcherParameters)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateLateBoundReferenceSearcher(JetBrains.ReSharper.Psi.ExtensionsAPI.IDeclaredElementsSet, JetBrains.ReSharper.Psi.ExtensionsAPI.ReferenceSearcherParameters)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateTextOccurrenceSearcher(JetBrains.ReSharper.Psi.ExtensionsAPI.IDeclaredElementsSet, JetBrains.ReSharper.Psi.ExtensionsAPI.TextOccurrenceSearcherParameters)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateTextOccurrenceSearcher(System.String, JetBrains.ReSharper.Psi.ExtensionsAPI.TextOccurrenceSearcherParameters)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateAnonymousTypeSearcher(System.Collections.Generic.IList`1[JetBrains.ReSharper.Psi.AnonymousTypeDescriptor], Boolean)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher CreateConstantExpressionSearcher(JetBrains.ReSharper.Psi.ConstantValue, Boolean)
+  public virtual System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.ExtensionsAPI.ITwoPhaseDomainSpecificSearcher] CreateImplicitUsageSearchers(JetBrains.ReSharper.Psi.Search.SearchPattern, System.Collections.Generic.ICollection`1[JetBrains.ReSharper.Psi.IDeclaredElement])
+  public virtual System.Collections.Generic.IEnumerable`1[System.String] GetAllPossibleWordsInFile(JetBrains.ReSharper.Psi.IDeclaredElement)
+  public virtual Boolean IsSpecialName(System.String)
+  public virtual Boolean CanBeReferencedInInjectedPsi(JetBrains.ReSharper.Psi.IDeclaredElement)
+  public virtual System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.ExtensionsAPI.RelatedDeclaredElement] GetRelatedDeclaredElements(JetBrains.ReSharper.Psi.IDeclaredElement)
+  public virtual System.Collections.Generic.IEnumerable`1[JetBrains.ReSharper.Psi.Search.FindResult] GetRelatedFindResults(JetBrains.ReSharper.Psi.IDeclaredElement)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.DerivedFindRequest GetDerivedFindRequest(JetBrains.ReSharper.Psi.Search.IFindResultReference)
+  public virtual JetBrains.ReSharper.Psi.ExtensionsAPI.NavigateTargets GetNavigateToTargets(JetBrains.ReSharper.Psi.IDeclaredElement)
+  public virtual System.Collections.Generic.ICollection`1[JetBrains.ReSharper.Psi.Search.FindResult] TransformNavigationTargets(System.Collections.Generic.ICollection`1[JetBrains.ReSharper.Psi.Search.FindResult])
+  public virtual JetBrains.ReSharper.Psi.Search.ISearchDomain GetDeclaredElementSearchDomain(JetBrains.ReSharper.Psi.IDeclaredElement)
+  Void .ctor()
+TYPE JetBrains.ReSharper.Psi.ExtensionsAPI.IDomainSpecificSearcher public=True base=
+  ATTRIBUTE [System.Runtime.CompilerServices.NullableContextAttribute((Byte)1)]
+  public abstract virtual Boolean ProcessProjectItem[TResult](JetBrains.ReSharper.Psi.IPsiSourceFile, JetBrains.ReSharper.Psi.Search.IFindResultConsumer`1[TResult])
+  public abstract virtual Boolean ProcessElement[TResult](JetBrains.ReSharper.Psi.Tree.ITreeNode, JetBrains.ReSharper.Psi.Search.IFindResultConsumer`1[TResult])

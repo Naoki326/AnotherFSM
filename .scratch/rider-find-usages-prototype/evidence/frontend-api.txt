@@ -1,0 +1,37 @@
+interface com.intellij.platform.backend.documentation.DocumentationTarget source=file:/C:/Users/Naoki/AppData/Local/Programs/Rider/lib/intellij.platform.lang.impl.jar
+  public abstract com.intellij.model.Pointer com.intellij.platform.backend.documentation.DocumentationTarget.createPointer()
+  public abstract com.intellij.platform.backend.presentation.TargetPresentation com.intellij.platform.backend.documentation.DocumentationTarget.computePresentation()
+  public default java.lang.String com.intellij.platform.backend.documentation.DocumentationTarget.computeDocumentationHint()
+  public default com.intellij.pom.Navigatable com.intellij.platform.backend.documentation.DocumentationTarget.getNavigatable()
+  public default com.intellij.platform.backend.documentation.DocumentationResult com.intellij.platform.backend.documentation.DocumentationTarget.computeDocumentation()
+interface com.intellij.platform.backend.documentation.PsiDocumentationTargetProvider source=file:/C:/Users/Naoki/AppData/Local/Programs/Rider/lib/intellij.platform.lang.impl.jar
+  private static void com.intellij.platform.backend.documentation.PsiDocumentationTargetProvider.$$$reportNull$$$0(int)
+  public default com.intellij.platform.backend.documentation.DocumentationTarget com.intellij.platform.backend.documentation.PsiDocumentationTargetProvider.documentationTarget(com.intellij.psi.PsiElement,com.intellij.psi.PsiElement)
+  public default java.util.List com.intellij.platform.backend.documentation.PsiDocumentationTargetProvider.documentationTargets(com.intellij.psi.PsiElement,com.intellij.psi.PsiElement)
+  public static final com.intellij.openapi.extensions.ExtensionPointName com.intellij.platform.backend.documentation.PsiDocumentationTargetProvider.EP_NAME
+interface com.intellij.platform.backend.documentation.DocumentationResult source=file:/C:/Users/Naoki/AppData/Local/Programs/Rider/lib/intellij.platform.lang.impl.jar
+  public static com.intellij.platform.backend.documentation.DocumentationResult$Documentation com.intellij.platform.backend.documentation.DocumentationResult.documentation(java.lang.String)
+  public static com.intellij.platform.backend.documentation.DocumentationResult$Documentation com.intellij.platform.backend.documentation.DocumentationResult.documentation(com.intellij.platform.backend.documentation.DocumentationContent)
+  public static com.intellij.platform.backend.documentation.DocumentationResult com.intellij.platform.backend.documentation.DocumentationResult.asyncDocumentation(java.util.function.Supplier)
+  public static final com.intellij.platform.backend.documentation.DocumentationResult$Companion com.intellij.platform.backend.documentation.DocumentationResult.Companion
+interface com.intellij.platform.backend.presentation.TargetPresentation source=file:/C:/Users/Naoki/AppData/Local/Programs/Rider/lib/intellij.platform.core.jar
+  public static com.intellij.platform.backend.presentation.TargetPresentationBuilder com.intellij.platform.backend.presentation.TargetPresentation.builder(java.lang.String)
+  public static com.intellij.platform.backend.presentation.TargetPresentationBuilder com.intellij.platform.backend.presentation.TargetPresentation.builder(com.intellij.platform.backend.presentation.TargetPresentation)
+  public abstract javax.swing.Icon com.intellij.platform.backend.presentation.TargetPresentation.getIcon()
+  public abstract java.lang.String com.intellij.platform.backend.presentation.TargetPresentation.getContainerText()
+  public abstract com.intellij.openapi.editor.markup.TextAttributes com.intellij.platform.backend.presentation.TargetPresentation.getContainerTextAttributes()
+  public abstract java.lang.String com.intellij.platform.backend.presentation.TargetPresentation.getLocationText()
+  public abstract java.lang.String com.intellij.platform.backend.presentation.TargetPresentation.getPresentableText()
+  public abstract javax.swing.Icon com.intellij.platform.backend.presentation.TargetPresentation.getLocationIcon()
+  public abstract java.awt.Color com.intellij.platform.backend.presentation.TargetPresentation.getBackgroundColor()
+  public abstract com.intellij.openapi.editor.markup.TextAttributes com.intellij.platform.backend.presentation.TargetPresentation.getPresentableTextAttributes()
+  public static final com.intellij.platform.backend.presentation.TargetPresentation$Companion com.intellij.platform.backend.presentation.TargetPresentation.Companion
+interface com.intellij.model.Pointer source=file:/C:/Users/Naoki/AppData/Local/Programs/Rider/lib/intellij.platform.core.jar
+  public abstract java.lang.Object com.intellij.model.Pointer.dereference()
+  public static com.intellij.model.Pointer com.intellij.model.Pointer.delegatingPointer(com.intellij.model.Pointer,java.util.function.Function)
+  private static void com.intellij.model.Pointer.$$$reportNull$$$0(int)
+  public static com.intellij.model.Pointer com.intellij.model.Pointer.selfDelegatingPointer(com.intellij.model.Pointer,java.util.function.BiFunction)
+  public static com.intellij.model.Pointer com.intellij.model.Pointer.uroborosPointer(com.intellij.model.Pointer,java.util.function.BiFunction)
+  public static com.intellij.model.Pointer com.intellij.model.Pointer.hardPointer(java.lang.Object)
+  private static java.lang.Object com.intellij.model.Pointer.lambda$hardPointer$0(java.lang.Object)
+  public static com.intellij.model.Pointer com.intellij.model.Pointer.fileRangePointer(com.intellij.psi.PsiFile,com.intellij.openapi.util.TextRange,java.util.function.BiFunction)

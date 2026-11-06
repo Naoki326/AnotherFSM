@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>JetBrains.Rider.SDK</id>
+    <version>2026.2.3.1</version>
+    <title>JetBrains Rider 2026.2.3.1 SDK</title>
+    <authors>JetBrains</authors>
+    <owners>JetBrains</owners>
+    <developmentDependency>true</developmentDependency>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="file">License\rider_sdk_license.md</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>https://www.jetbrains.com/rider/</projectUrl>
+    <iconUrl>https://resources.jetbrains.com/storage/products/rider/img/nuget-package-logo.png</iconUrl>
+    <description>JetBrains Rider SDK Package</description>
+    <copyright>JetBrains</copyright>
+    <tags>JetBrains Rider Plugin SDK Extension</tags>
+    <dependencies>
+      <dependency id="JetBrains.Rider.RiderSdk.Internal" version="[262.0.20260930.210904, 262.1.0.0)" />
+      <dependency id="JetBrains.Build.Platform.Tasks.ThemedIconsPacker" version="2.0.20151217.1" />
+      <dependency id="Wave" version="[262.0.0.0]" />
+    </dependencies>
+  </metadata>
+</package>
