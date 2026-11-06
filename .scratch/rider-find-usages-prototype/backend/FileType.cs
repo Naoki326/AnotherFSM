@@ -16,12 +16,22 @@ public sealed class FsmFileType : KnownProjectFileType
     private FsmFileType() : base(Name, "FSM PROTOTYPE", new[] { ".fsm" }) { }
 }
 
+// A known primary language is required by PsiFileLanguages.GetLanguages before searcher dispatch.
+// This identity does not add a parser, a language service, or C# semantics to the DSL.
+[LanguageDefinition(Name)]
+public sealed class FsmLanguage : KnownLanguage
+{
+    public new const string Name = "WayfinderPrototype";
+    public static FsmLanguage Instance { get; private set; }
+    public FsmLanguage() : base(Name, "FSM PROTOTYPE") { }
+}
+
 [ProjectFileType(typeof(FsmFileType))]
 public sealed class FsmFileService : ProjectFileLanguageService
 {
     private readonly ILanguageManager languages;
     public FsmFileService(FsmFileType type, ILanguageManager languages) : base(type) => this.languages = languages;
-    protected override PsiLanguageType PsiLanguageType => UnknownLanguage.Instance;
+    protected override PsiLanguageType PsiLanguageType => FsmLanguage.Instance;
     public override IconId Icon => null;
     // Reuse only the host identifier/comment lexer for word prefiltering, never its C# parser/semantics.
     public override ILexerFactory GetMixedLexerFactory(ISolution solution, IBuffer buffer, IPsiSourceFile sourceFile) =>

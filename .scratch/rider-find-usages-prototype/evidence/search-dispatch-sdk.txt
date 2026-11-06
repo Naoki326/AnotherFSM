@@ -1,0 +1,97 @@
+PROTOTYPE #30 — installed SDK dispatch boundaries, NOT an IDE success trace
+Target: Rider 2026.2.3.1 / RD-262.10968.170
+Host: C:/Users/Naoki/AppData/Local/Programs/Rider/lib/ReSharperHost
+JetBrains.ReSharper.Psi.dll SHA256:
+BA6253B3B5BCF8CED06192AAF88BC09EB4543DDEF5D7C3A2D63471FD0C4FD69C
+JetBrains.ReSharper.Feature.Services.dll SHA256:
+651853DA41E00A76A44FC68839F31051518F5798EA2EE4F2FB0AD496495BD39C
+Tool already installed: ilspycmd 11.0.0.9375; no tool installed/updated.
+
+Reproduce from C:/Work/anotherfsm-rider-prototype (Git Bash):
+  ilspycmd --disable-updatecheck -t JetBrains.ReSharper.Psi.Files.PsiFileLanguages "$LOCALAPPDATA/Programs/Rider/lib/ReSharperHost/JetBrains.ReSharper.Psi.dll" > .scratch/rider-find-usages-prototype/logs/PsiFileLanguages.cs 2>&1
+Same invocation used for SearchProcessorBase, ReferenceSearchProcessorBase, FinderUtil,
+ProjectFileLanguageService, IPsiSourceFile (full namespaces in excerpts below).
+SourcesTrigramIndex was read from JetBrains.ReSharper.Feature.Services.dll instead.
+Full local decompilations stay in logs/; selected relevant excerpts below.
+
+1. Primary language passed through the actual file-language service
+JetBrains.ReSharper.Psi.ProjectFileLanguageService.GetPsiLanguageType(ProjectFileType):
+    return PsiLanguageType;
+Old FsmFileService override returned UnknownLanguage.Instance (not FsmFileType).
+The contract probe instantiates the real plugin service and calls this public overload.
+
+2. THE REPRODUCED LANGUAGE ELIGIBILITY BOUNDARY
+JetBrains.ReSharper.Psi.Files.PsiFileLanguages.CalculateLanguages
+(logs/PsiFileLanguages.cs:184-218):
+    PsiLanguageType primaryPsiLanguage = sourceFile.PrimaryPsiLanguage;
+    bool flag = (categories & PsiLanguageCategories.Primary) != 0;
+    bool flag2 = (categories & PsiLanguageCategories.Secondary) != 0;
+    bool flag3 = (categories & PsiLanguageCategories.Injected) != 0;
+    ...
+    if ((flag | flag3) && !primaryPsiLanguage.Is<UnknownLanguage>())
+    {
+        if (flag) result.Add(primaryPsiLanguage);
+        if (flag3) dominantLanguages.Add(primaryPsiLanguage);
+    }
+Secondary languages come from IGeneratedDocumentsManager.GetPossibleLanguageTypes;
+injected languages are collected from dominantLanguages. The probe supplies no
+secondary/injected languages; it does not claim to replicate the IDE container.
+The actual SDK GetLanguages returns empty for the old plugin primary, one entry
+for the new plugin primary. ShouldBuildPsi is NOT checked by CalculateLanguages.
+
+3. Why IsCompatibleWithLanguage => true does not rescue an empty language list
+JetBrains.ReSharper.Psi.Impl.Search.SearchProcessorBase.ProcessProjectItem
+(logs/SearchProcessorBase.cs:56-91):
+    ... = sourceFile.GetPsiServices().Files.GetLanguages(sourceFile, myLanguageCategories)...;
+    foreach (IDomainSpecificSearcherFactory ... in myDomainSpecificSearcherFactories)
+    {
+        bool flag2 = false;
+        foreach (PsiLanguageType item in readOnlyCollection)
+        {
+            if (myDomainSpecificSearcherFactory.IsCompatibleWithLanguage(item))
+            { flag2 = true; break; }
+        }
+        if (!flag2) continue;
+        IDomainSpecificSearcher domainSpecificSearcher = TryGetOrCreateSearcher(...);
+        if (domainSpecificSearcher != null && FilterByWordIndex(..., sourceFile))
+        {
+            ...
+            domainSpecificSearcher.ProcessProjectItem(sourceFile, consumer);
+        }
+    }
+A factory being constructed / used for a C# file / supplying words does not prove
+its searcher is dispatched for an FSM file.
+
+4. Distinct file-type boundary — do NOT conflate it with UnknownLanguage
+JetBrains.ReSharper.Psi.IPsiSourceFile:
+    ProjectFileType LanguageType { get; }
+    PsiLanguageType PrimaryPsiLanguage { get; }
+FinderSearchDomainVisitor<TResult>.VisitPsiSourceFile checks
+    ProcessingIsFinished || sourceFile.LanguageType.IsNullOrUnknown()
+before enqueueing work. That is ProjectFileType, not PrimaryPsiLanguage.
+The already-fixed FsmFileType static-property registration is not changed here.
+
+5. Index gates remain separate; do NOT enable fake PSI/code model to guess past them
+FinderUtil.NarrowSearchDomainCore calls FilterByWordIndex before search processing;
+ReferenceSearchProcessorBase.FilterByWordIndex again calls
+    sourceFile.GetPsiServices().WordIndex.CanContainAnyWord(sourceFile, value);
+where value is the factory's possible words (BusinessQuery / def).
+JetBrains.ReSharper.Feature.Services.Text.SourcesTrigramIndex.IsApplicable:
+    if (properties.ShouldBuildPsi && properties.ProvidesCodeModel)
+        return properties.IsICacheParticipant;
+    return false;
+SourcesTrigramIndex.CanContainAnyWord:
+    if (IsDirty(sourceFile)) ProcessDirtyFile(sourceFile);
+    int[] valueSafe = base.Map.GetValueSafe(sourceFile);
+    if (valueSafe == null) return true;
+Thus nonparticipation / a missing index entry is not by itself proof of rejection.
+The live IWordIndex implementation, stored entry and actual query verdict are NOT
+known from this static inspection. Diagnostic logs record the implementation type,
+not an extra index query: CanContainAnyWord can process dirty files, so probing it
+in GetDeclaredElementSearchDomain could perturb the symptom.
+
+6. Plugin guard boundary
+Old Search.cs logged scan only AFTER Binding.Script and matching target PsiModule.
+The absence of scan alone could not distinguish dispatch from guard rejection.
+New WF30-DIAG entry logs precede these guards, and rejection reasons distinguish
+script-name / fixture-opt-in / target-module. Native result UI still needs HITL.

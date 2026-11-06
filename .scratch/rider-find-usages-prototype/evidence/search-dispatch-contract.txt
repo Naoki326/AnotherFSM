@@ -1,0 +1,57 @@
+PROTOTYPE #30 — real installed SDK seam red/green; NOT Find Usages UI acceptance
+All commands executed after: cd C:/Work/anotherfsm-rider-prototype
+
+RED (before any language change):
+dotnet run --project .scratch/rider-find-usages-prototype/tools/SearchDispatchContract -- .scratch/rider-find-usages-prototype/backend/bin/Release/net8.0/ReSharperPlugin.WayfinderPrototype.dll
+Exit 1; UNKNOWN, Primary/Dominant/All counts 0.
+
+RED rechecked after final probe edits, using unchanged sandbox DLL as a read-only input:
+dotnet run --project .scratch/rider-find-usages-prototype/tools/SearchDispatchContract -- .scratch/rider-find-usages-prototype/.sandbox/plugins/wayfinder-prototype/dotnet/ReSharperPlugin.WayfinderPrototype.dll
+Exit 1; logs/search-dispatch-before.log:
+Host PSI SHA256=BA6253B3B5BCF8CED06192AAF88BC09EB4543DDEF5D7C3A2D63471FD0C4FD69C
+Plugin SHA256=F25C2821DD3A58C74842DA5204145E32A8F1030D9C63E0E938D44234D3642182
+Actual FsmFileService.GetPsiLanguageType(fileType)=PsiLanguageType:UNKNOWN
+FAIL installed PsiFileLanguages.GetLanguages(Primary) count=0 includes plugin primary=False
+FAIL installed PsiFileLanguages.GetLanguages(Dominant) count=0 includes plugin primary=False
+FAIL installed PsiFileLanguages.GetLanguages(All) count=0 includes plugin primary=False
+Scope: actual SDK language eligibility only. No real index, search consumer, container registration or IDE result verified.
+
+GREEN:
+python .scratch/rider-find-usages-prototype/tools/build.py
+Exit 0; logs/dispatch-build.log, backend-build.log, frontend-build.log, fixture-build.log.
+Backend build: 0 warnings, 0 errors. Package only, no install/prepare/run.
+dotnet run --project .scratch/rider-find-usages-prototype/tools/SearchDispatchContract -- .scratch/rider-find-usages-prototype/backend/bin/Release/net8.0/ReSharperPlugin.WayfinderPrototype.dll
+Exit 0; logs/search-dispatch-after.log:
+Host PSI SHA256=BA6253B3B5BCF8CED06192AAF88BC09EB4543DDEF5D7C3A2D63471FD0C4FD69C
+Plugin SHA256=DCC0E6A64F0497F098CC602FB93786213A785F3F8637E53B5461C5CE3EE4908E
+Actual FsmFileService.GetPsiLanguageType(fileType)=PsiLanguageType:WayfinderPrototype
+PASS installed PsiFileLanguages.GetLanguages(Primary) count=1 includes plugin primary=True
+PASS installed PsiFileLanguages.GetLanguages(Dominant) count=1 includes plugin primary=True
+PASS installed PsiFileLanguages.GetLanguages(All) count=1 includes plugin primary=True
+Scope: actual SDK language eligibility only. No real index, search consumer, container registration or IDE result verified.
+
+Probe inputs: real plugin file service; real host PsiFileLanguages instance; stub
+IPsiSourceFile/IPsiModule; no generated or injected languages. Manual diagnostic
+singleton initialization is NOT a substitute for actual container registration.
+No copied eligibility filter is used. The same SDK method runs in red and green.
+
+Other checks:
+dotnet run --project .scratch/rider-find-usages-prototype/tools/Checks -- .scratch/rider-find-usages-prototype/fixture
+Exit 0, 12 parser scenarios; logs/dispatch-checks.log. STATIC ONLY.
+dotnet run --project .scratch/rider-find-usages-prototype/tools/FileTypeContract -- .scratch/rider-find-usages-prototype/backend/bin/Release/net8.0/ReSharperPlugin.WayfinderPrototype.dll
+Exit 0; existing file-type validator remains green; logs/dispatch-filetype.log.
+git diff --check
+Exit 0.
+
+Original real query replay remains RED (unchanged IDE):
+python .scratch/rider-find-usages-prototype/tools/verify_native_search.py .scratch/rider-find-usages-prototype/.sandbox/log/backend.2026-11-06_1532.26860.log --since 15:45:47.000 --until 15:45:48.000 --ui-result missing
+Exit 1, logs/dispatch-baseline.log (run before and after edits):
+  native_search_completed=true, target_matched=true, real_file_in_domain=true,
+  real_file_reached_parser=false, real_file_accepted=false,
+  no_decoy_accepted=true, human_saw_real_file=false, trace_lines=9.
+This is captured real-operation replay with user input, NOT autonomous UI driving.
+
+Final package build/wayfinder-prototype-0.0.1.zip SHA256:
+C0E1191FF197ED9CE889CC0483787558EAEA14DFBDE74B3E446411A873D35B10
+Sandbox DLL still F25C2821...; new built DLL DCC0E6A6... (hashes above).
+No sandbox files/plugins changed; no IDE operations, shutdown, process kill or install.
