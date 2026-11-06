@@ -1,6 +1,6 @@
 # PROTOTYPE — Rider 原生 C# → DSL Find Usages（#30）
 
-**可丢弃技术原型，不是正式插件。用户已启动首版 sandbox，发现后端文件类型注册失败；已修正并重新打包，等待关闭 sandbox 后 prepare/run 验证。尚无任何 Find Usages / 辅助功能 AC 被判为通过。最终必须由用户在隔离 Rider 中体验。**
+**可丢弃技术原型，不是正式插件。文件类型注册修复后，用户实测原生 Find Usages 仍缺少 DSL 引用；现已修复另一个已复现的 SDK 语言派发门槛，重新打包并等待关闭 sandbox 后 prepare/run 验证。尚无任何 Find Usages / 辅助功能 AC 被判为通过。**
 
 - 分支：`prototype/rider-find-usages-30`（本地，不 push）。资产全部在本目录。
 - 唯一目标：Rider **2026.2.3.1 / RD-262.10968.170**；不能外推兼容版本。
@@ -86,7 +86,7 @@ dotnet run --project .scratch/rider-find-usages-prototype/tools/Checks -- .scrat
 
 - 尚无“文本改动→已经打开的原生结果列表主动刷新过期标记”的通知实现。当前只在 occurrence 被展示/导航时检查 snapshot，返回 `STALE` 标题或拒绝导航；这不足以静态证明 #27 的主动过期提示。
 - Rider 可能将 `RangeOccurrence` 转成前端文件范围导航，绕过自定义 `Navigate` / 标题 / `IOccurrence.IsValid`。若实测如此，**B2 失败**，不得仅凭后端拒绝代码宣布安全；本原型不扩张成完整 RD 结果生命周期实现。
-- `.map` 和未打开脚本能否进入 PSI module、UnknownLanguage searcher 的词过滤是否实际调度、未保存文本是否同步、精确 selection/隐式说明是否显示，均需真宿主验证。
+- `.map` 和未打开脚本能否进入 PSI module、独立 KnownLanguage 在真实容器是否注册、searcher 是否实际调度、未保存文本是否同步、精确 selection/隐式说明是否显示，均需真宿主验证。
 - 前端文档没有查询后端 C# 符号；不能据此宣布 ReSharper QuickDoc/hover provider 或双端一致性已成立。
 
 ## 卸载与回收

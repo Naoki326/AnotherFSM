@@ -19,6 +19,14 @@
 - `tools/verify_native_search.py` 对这份真实 trace 加用户 missing 反馈回放得到失败：completed/target/domain 为 true，parser/accept/UI 为 false。它只判定日志与人类反馈，不会自动触发查询，不替代 GUI 验收；未提供人类确认不能通过。
 - 排查顺序：SDK 语言/文件/索引筛选；ProcessProjectItem 内提前拒绝；未打开脚本词索引缺失。现有 `scan` 日志在两个 guard 之后，**不能仅据缺少 scan 就断言回调从未执行**。需边界证据后再改实现。
 
+## 后续：主代理复核 SDK 语言派发修复
+
+- 采纳隔离提交 `7e5053b` 的已知语言修复：直接回读 FileType.cs、Search.cs、SearchDispatchContract 及目标 SDK 反编译的 PsiFileLanguages.CalculateLanguages / SearchProcessorBase.ProcessProjectItem。前者确实排除 UnknownLanguage，后者对空语言集合不派发 searcher；IsCompatibleWithLanguage 恒 true 不会补救空集合。
+- 主代理重新运行同一实际 SDK seam：运行中旧 sandbox DLL 的 Primary/Dominant/All 均 count=0、退出 1；新版 DLL 均 count=1、退出 0。日志为 logs/main-dispatch-old.log 与 main-dispatch-new.log。随后重新构建/打包成功，后端 0 警告/0 错误。没有覆盖运行中的 sandbox。
+- 明确证据边界：探针使用真实插件 file service 和 SDK GetLanguages，但 source-file/module/generated-provider 是受控替身，未验证实际容器注册、索引、consumer 或 UI。原失败 trace 缺少当时 primary language 值，故这证明确定的 SDK 门槛，不宣称穷尽了实际失败原因或已经修复 IDE 结果。
+- 新 WF30-DIAG 已逐段核对：记录 primary/dominant/file flags/index 类型，在 guard 之前记录回调入口及各拒绝原因，consumer 返回不当作 UI 成功。无完整 PSI parser、无更改词过滤/绑定约定；待真实验证后再移除临时日志。
+- 子代理对 SourcesTrigramIndex 的附加分析仅保留为后续线索；本次未逐行重新反编译复核，不用它断言实际运行索引必定通过。解析检查结果由其记录保留，本次不冒充重跑。下一步仅一次受控 prepare/run 和原生查询，保持 real.fsm 未打开，再按新日志判定。
+
 ## 初始交付的结论分级
 
 **已核实：目标安装文件中存在可由本第三方程序集直接编译引用的公开搜索/结果 API；最小前后端原型与 fixture 构建、打包成功。**
