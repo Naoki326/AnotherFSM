@@ -1,0 +1,58 @@
+DISPOSABLE #30 JVM documentation route probe — NOT GUI acceptance
+Host: Rider 2026.2.3.1 / RD-262.10968.170; installed JBR javac --release 21.
+All commands run in Git Bash after: cd /c/Work/anotherfsm-rider-prototype
+
+RED command:
+python .scratch/rider-find-usages-prototype/tools/doc_probe.py red-final --baseline
+Exit 1. Frontend source + plugin.xml extracted from 90d79ce into build/ only.
+Selected stdout (logs/doc-probe-red-final.log):
+PSI=prototype.Wayfinder$File leaf=com.intellij.psi.impl.source.tree.LeafPsiElement offset=85
+enabled=true
+direct PSI conversion=1 (diagnostic only, bypasses selection)
+direct compute=true
+platform targets=0 fileProviderCalls=0 psiProviderCalls=0
+java.lang.AssertionError: RED: expected configured documentation via installed platform dispatcher
+
+GREEN command (same harness, current frontend source + XML):
+python .scratch/rider-find-usages-prototype/tools/doc_probe.py green-final
+Exit 0. Selected stdout (logs/doc-probe-green-final.log):
+PSI=prototype.Wayfinder$File leaf=com.intellij.psi.impl.source.tree.LeafPsiElement offset=85
+enabled=true
+platform targets=1 fileProviderCalls=1 psiProviderCalls=0
+PASS complete prototypeTargets=1 totalTargets=1
+PASS half-body prototypeTargets=1 totalTargets=1
+PASS half-key prototypeTargets=0 totalTargets=0
+PASS missing-paren prototypeTargets=0 totalTargets=0
+PASS missing-brace prototypeTargets=0 totalTargets=0
+PASS comment prototypeTargets=0 totalTargets=0
+PASS string prototypeTargets=0 totalTargets=0
+PASS node-not-key prototypeTargets=0 totalTargets=0
+PASS implicit prototypeTargets=1 totalTargets=1
+PASS unmapped-key prototypeTargets=1 totalTargets=1
+PASS no-config prototypeTargets=0 totalTargets=0
+GREEN: installed dispatcher, real PSI, pointer/presentation/result and negative cases; NOT GUI QuickDoc/hover proof
+
+Both runs also emit CoreApplicationEnvironment registry-not-loaded warnings.
+Setup failures while constructing the seam are logs/doc-probe-setup*.log; not counted as bug reproduction.
+Final red/green pair repeated after harness cleanup with identical verdicts.
+Unmapped-key returns an explicit Unresolved notice, NOT configured C# binding.
+Both false/true findTargetFromLookup paths checked for the positive current-source case.
+No mouse event, QuickDoc action, Rider ActionCallPolicy/RD service, or popup rendering executed.
+
+FRONTEND-ONLY BUILD command:
+python .scratch/rider-find-usages-prototype/tools/build_frontend.py
+Exit 0. logs/frontend-doc-build.log: javac exit=0; package backend bytes unchanged.
+Built artifact SHA256 (ZIP timestamps mean rebuilt hashes may differ):
+lib/wayfinder-prototype.jar 5c2e8415f3f59723b04049a97f54a59ed5fba1c259de1a7c2f4dee526f215ff7
+build/wayfinder-prototype-0.0.1.zip d06429824fcc7d629cf77771d347222b77642caeabc493be192aab6b1d9fdf21
+Existing package backend bytes, not rebuilt:
+ReSharperPlugin.WayfinderPrototype.dll 7ace90beecd85dc4abf6acd42de47936550df5da1cd7eaacb6eb6b661826766f
+ReSharperPlugin.WayfinderPrototype.pdb 46fb799d4329658d59c7c892d8bce81dbb4ff6c2130d6c616cea5ef7fd717acc
+
+Installed platform JAR SHA256 used by the probe/bytecode inspection:
+intellij.platform.lang.impl.jar be483932764306cae82fd64e6a0934399e8eeca4e550cf00cdc532f4072c3162
+intellij.platform.core.impl.jar 69d198eed9f5c198dd07a739273ca4df4ae4e220fc3188eabe3c9bbc1d7ebae3
+intellij.rider.rdclient.dotnet.jar 227a877aa8fed70dc182d8c390bdac18fb7ae16e9e89409d09a42a4dc960954a
+
+No backend/source-search change, sandbox modification, installation, restart, push, or issue operation.
+Running sandbox still has its prior frontend. This evidence does NOT change the user's failed GUI verdict.

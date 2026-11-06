@@ -124,15 +124,26 @@ public final class Wayfinder {
       }
     }); }
   }
-  public static final class Docs implements PsiDocumentationTargetProvider {
-    public DocumentationTarget documentationTarget(PsiElement element,PsiElement original){
-      var e=original!=null?original:element; var file=e.getContainingFile();
-      if(file==null || file.getLanguage()!=LANG || !enabled(file)) return null;
-      for(var k:keys(file.getText())) if(k.start<=e.getTextOffset() && e.getTextOffset()<k.end) {
-        LOG.info("WF30 documentationTarget key="+k.text+" offset="+k.start);
-        return new DocTarget(file,k,file.getText());
+  public static final class Docs implements DocumentationTargetProvider {
+    public List<? extends DocumentationTarget> documentationTargets(PsiFile file,int offset){
+      // Temporary diagnosis until separate QuickDoc and mouse-hover user checks are recorded.
+      LOG.info("WF30-DOC-DIAG enter fileClass="+file.getClass().getName()+
+        " language="+file.getLanguage().getID()+" offset="+offset);
+      if(file.getLanguage()!=LANG) {
+        LOG.info("WF30-DOC-DIAG reject=language"); return List.of();
       }
-      return null;
+      if(!enabled(file)) {
+        LOG.info("WF30-DOC-DIAG reject=fixture-config"); return List.of();
+      }
+      // Flat token PSI has no named/resolved target for the legacy target finder.
+      // Select from the actual request offset, before the platform's PSI conversion fallback.
+      var snapshot=file.getText();
+      for(var k:keys(snapshot)) if(k.start<=offset && offset<k.end) {
+        LOG.info("WF30-DOC-DIAG target-found range=["+k.start+","+k.end+") mapped="+k.text.equals(KEY));
+        return List.of(new DocTarget(file,k,snapshot));
+      }
+      LOG.info("WF30-DOC-DIAG reject=no-complete-key");
+      return List.of();
     }
   }
   static final class DocTarget implements DocumentationTarget {
@@ -145,12 +156,15 @@ public final class Wayfinder {
       (key.text.equals(KEY)?"BusinessQuery → Prototype.Nodes.BusinessQueryNode<br>Source: explicit fixture mapping, host WayfinderPrototype.csproj.<br>Frontend configuration display only; C# resolution is NOT performed here.":"Unresolved: no explicit fixture mapping for this key.")+
       "<br>No runtime registration executed."; }
     public DocumentationResult computeDocumentation(){
-      LOG.info("WF30 computeDocumentation current="+current());
-      return current()?DocumentationResult.documentation(html()):null;
+      boolean valid=current();
+      var result=valid?DocumentationResult.documentation(html()):null;
+      LOG.info("WF30-DOC-DIAG computeDocumentation current="+valid+" returned="+(result!=null));
+      return result;
     }
     public String computeDocumentationHint(){
-      LOG.info("WF30 computeDocumentationHint current="+current());
-      return current()?html():null;
+      boolean valid=current();
+      LOG.info("WF30-DOC-DIAG computeDocumentationHint current="+valid+" returned="+valid);
+      return valid?html():null;
     }
   }
 }

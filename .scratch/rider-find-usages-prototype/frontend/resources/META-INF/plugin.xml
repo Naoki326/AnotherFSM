@@ -11,6 +11,6 @@
     <fileType name="WayfinderPrototype" language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Type" fieldName="INSTANCE" extensions="fsm"/>
     <lang.parserDefinition language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Parser"/>
     <completion.contributor language="WayfinderPrototype" implementationClass="prototype.Wayfinder$Complete"/>
-    <platform.backend.documentation.psiTargetProvider implementation="prototype.Wayfinder$Docs"/>
+    <platform.backend.documentation.targetProvider implementation="prototype.Wayfinder$Docs"/>
   </extensions>
 </idea-plugin>
