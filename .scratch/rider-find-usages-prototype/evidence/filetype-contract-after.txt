@@ -1,0 +1,2 @@
+PASS exact installed host validator: WayfinderPrototype.FsmFileType Instance
+Loading, language registration, search dispatch and IDE behavior still require sandbox restart.

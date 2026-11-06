@@ -1,6 +1,6 @@
 # PROTOTYPE — Rider 原生 C# → DSL Find Usages（#30）
 
-**可丢弃技术原型，不是正式插件。当前只有编译/打包/静态检查成功；没有启动 Rider，没有任何 IDE AC 被判为通过。最终必须由用户在隔离 Rider 中体验。**
+**可丢弃技术原型，不是正式插件。用户已启动首版 sandbox，发现后端文件类型注册失败；已修正并重新打包，等待关闭 sandbox 后 prepare/run 验证。尚无任何 Find Usages / 辅助功能 AC 被判为通过。最终必须由用户在隔离 Rider 中体验。**
 
 - 分支：`prototype/rider-find-usages-30`（本地，不 push）。资产全部在本目录。
 - 唯一目标：Rider **2026.2.3.1 / RD-262.10968.170**；不能外推兼容版本。
@@ -39,7 +39,7 @@ dotnet run --project .scratch/rider-find-usages-prototype/tools/Checks -- .scrat
 
 ## 安装 / 运行：只限隔离 sandbox
 
-以下是提供给用户的运行步骤；代理仅执行过 `prepare`，**未执行 `run`**。启动流程本身也尚未在 GUI 验证。
+以下是提供给用户的运行步骤；用户已实际启动首版 sandbox，代理通过 MCP 确认打开的是测试 solution。首次加载错误及待重启修复见 `OBSERVATIONS.md`。代理未主动终止或重启用户窗口。
 
 1. 关闭此前启动的本原型 sandbox。不要在日常 Rider 使用 “Install Plugin from Disk”。
 2. 在 worktree 根目录执行：

@@ -11,7 +11,8 @@ namespace WayfinderPrototype;
 public sealed class FsmFileType : KnownProjectFileType
 {
     public new const string Name = "WayfinderPrototype";
-    public new static readonly FsmFileType Instance;
+    // The 262 host registers file types through a static property, not a readonly field.
+    public new static FsmFileType Instance { get; private set; }
     private FsmFileType() : base(Name, "FSM PROTOTYPE", new[] { ".fsm" }) { }
 }
 

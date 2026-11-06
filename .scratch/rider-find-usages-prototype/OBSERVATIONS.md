@@ -1,6 +1,17 @@
 # PROTOTYPE #30 — 观察与交接
 
-## 结论分级
+## 后续：首次 sandbox 运行与文件类型注册阻塞
+
+以下进展更新初始交付状态，不将初始静态构建证据升级为 IDE 验收：
+
+- 用户启动 sandbox 后，主代理通过用户提供的 MCP 端点及精确项目 header 查询到 `WayfinderPrototype` / `OtherIdentity`，成功打开 `BusinessQueryNode.cs` 并回读 activeFilePath；`real.fsm` 未打开。未改变全局 MCP 配置。实际 tools/list 没有直接 Find Usages / 通用 IDE action 工具；不能把 search_text 或重命名预览当作本票原生入口验收。
+- 前端 `idea.log:218` 报告原型插件已加载；但同次运行后端 `backend.2026-11-06_1450.40144.log:1922–1931` 明确报错：`FsmFileType does not have static public properties declaring instance`，栈落在 `ProjectFileTypes.GetStaticInstancePropertyInfo`。因此不能把插件名出现在列表中当作后端注册成功。
+- 诊断从实际错误栈缩减为同一已安装宿主的 validator 调用：`tools/FileTypeContract` 对旧 DLL 确定性失败（`evidence/filetype-contract-before.txt`），将 `Instance` 从 readonly 字段改为带 private setter 的静态属性后通过（`evidence/filetype-contract-after.txt`）。这是明确的单点契约错误，直接使用真实校验 seam，不用多个无依据假设扩大排查。
+- 该工具仅在诊断中反射调用私有 validator；生产原型插件不引用/调用该私有方法，也不据此承诺私有 API 稳定性。命令：`dotnet run --project .scratch/rider-find-usages-prototype/tools/FileTypeContract -- .scratch/rider-find-usages-prototype/backend/bin/Release/net8.0/ReSharperPlugin.WayfinderPrototype.dll`（worktree 根目录）。
+- 已重新构建/打包，后端 0 警告/0 错误。**当前运行的 sandbox 仍加载旧 DLL；尚未覆盖运行中插件或强杀 IDE。需用户关闭此 sandbox 后 prepare/run，再看新日志和实际行为。**
+- `get_symbol_info` 对 C# 声明返回空文档，仅作为 MCP 返回事实；不是符号不存在或绑定失败的证明。没有触发原生 Find Usages，也没有 C#→DSL 功能通过记录。
+
+## 初始交付的结论分级
 
 **已核实：目标安装文件中存在可由本第三方程序集直接编译引用的公开搜索/结果 API；最小前后端原型与 fixture 构建、打包成功。**
 
