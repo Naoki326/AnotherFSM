@@ -11,6 +11,14 @@
 - 已重新构建/打包，后端 0 警告/0 错误。**当前运行的 sandbox 仍加载旧 DLL；尚未覆盖运行中插件或强杀 IDE。需用户关闭此 sandbox 后 prepare/run，再看新日志和实际行为。**
 - `get_symbol_info` 对 C# 声明返回空文档，仅作为 MCP 返回事实；不是符号不存在或绑定失败的证明。没有触发原生 Find Usages，也没有 C#→DSL 功能通过记录。
 
+## 后续：用户原生 Find Usages 缺少 DSL 结果
+
+- 修复文件类型后用户已关闭并重新 prepare/run。安装 DLL 与新构建包 SHA256 相同；新会话未再记录上述静态字段错误，MCP C# 文件检查无错误。不能把这些当作搜索验收。
+- 用户对类声明执行原生 Find Usages 后明确反馈“不包含” real.fsm。MCP 回读只有 BusinessQueryNode.cs 打开，real.fsm 仍未打开。
+- 同次实际后端 trace（`backend.2026-11-06_1532.26860.log:7696–7722`）确认 factory 构造、目标匹配 1、domain 包含 real/decoy、查询完成；没有 `scan` 或 `accept`。选取 15:45:47–15:45:48 的边界日志保存为 `evidence/native-search-missing.txt`。
+- `tools/verify_native_search.py` 对这份真实 trace 加用户 missing 反馈回放得到失败：completed/target/domain 为 true，parser/accept/UI 为 false。它只判定日志与人类反馈，不会自动触发查询，不替代 GUI 验收；未提供人类确认不能通过。
+- 排查顺序：SDK 语言/文件/索引筛选；ProcessProjectItem 内提前拒绝；未打开脚本词索引缺失。现有 `scan` 日志在两个 guard 之后，**不能仅据缺少 scan 就断言回调从未执行**。需边界证据后再改实现。
+
 ## 初始交付的结论分级
 
 **已核实：目标安装文件中存在可由本第三方程序集直接编译引用的公开搜索/结果 API；最小前后端原型与 fixture 构建、打包成功。**

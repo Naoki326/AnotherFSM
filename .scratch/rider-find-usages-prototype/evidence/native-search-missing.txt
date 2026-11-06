@@ -1,0 +1,9 @@
+15:45:47.702 |I| PROTOTYPE                     | :2                 | WF30 domain: C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\decoy.fsm,C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\real.fsm
+15:45:47.795 |I| PROTOTYPE                     | JetPool(S) #1:12   | WF30 words: BusinessQuery, def (not BusinessQueryNode)
+15:45:47.796 |I| PROTOTYPE                     | JetPool(S) #1:12   | WF30 domain: C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\decoy.fsm,C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\real.fsm
+15:45:47.797 |V| RiderFindUsagesSession        | :2                 | Find usages search is complete: False
+15:45:47.810 |I| PROTOTYPE                     | JetPool(L) #2:71   | WF30 CreateReferenceSearcher matching targets=1
+15:45:47.810 |I| PROTOTYPE                     | JetPool(L) #2:71   | WF30 words: BusinessQuery, def (not BusinessQueryNode)
+15:45:47.811 |I| PROTOTYPE                     | JetPool(S) #1:12   | WF30 domain: C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\decoy.fsm,C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\real.fsm
+15:45:47.813 |I| PROTOTYPE                     | JetPool(S) #1:12   | WF30 domain: C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\decoy.fsm,C:\Work\anotherfsm-rider-prototype\.scratch\rider-find-usages-prototype\.sandbox\fixture\real.fsm
+15:45:47.927 |V| RiderFindUsagesSession        | :2                 | Find usages search is complete: True
